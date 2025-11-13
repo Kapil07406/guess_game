@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess the Number Game</title>
+</head>
+<body style="font-family: Arial, Helvetica, sans-serif; text-align: center; margin-top: 100px;">
+    <h1>🎯 Guess the Number(1 to 10)</h1>
+    <p id="message">Guess the Secret Number</p>
+
+    <input type="number" id="userGuess" placeholder="Enter your Guess/">
+    <button onclick="checkGuess()">Submit</button>
+
+    <script>
+        let secretNumber = Math.floor(Math.random() * 10) + 1;
+
+        function checkGuess(){
+            let guess = document.getElementById("userGuess").value;
+
+            if (guess == secretNumber) {
+                document.getElementById("message").innerHTML = "🎉 Correct! You guessed it!";
+            }
+            else {
+                document.getElementById("message").innerHTML = "❌ wrong! Try again!";
+                document.body.style.backgroundColor = "lightcoral";
+            }
+        }
+    </script>
+
+    
+</body>
+</html>
